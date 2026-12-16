@@ -108,6 +108,19 @@ const ProductInfo = ({
     setGoodDealPrice(val);
   };
 
+  const handleNumberInputWheel = (e) => {
+    e.currentTarget.blur();
+  };
+
+  const handleNumberInputKeyDown = (e) => {
+    if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+      e.preventDefault();
+    }
+  };
+
+  const numberInputClassName =
+    "flex items-center gap-[116px] relative flex-1 grow mt-[-1.00px] mb-[-1.00px] w-fit font-family:'Inter',Helvetica font-normal text-darkdark-6 text-base tracking-[0] leading-6 whitespace-nowrap border-none outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none";
+
   const productValidations = [
     {
       condition: !productTitle.trim(),
@@ -258,8 +271,10 @@ const ProductInfo = ({
           placeholder={t("productInfo.totalStockPlaceholder")}
           value={totalStock}
           onChange={handleTotalStockChange}
+          onWheel={handleNumberInputWheel}
+          onKeyDown={handleNumberInputKeyDown}
           aria-label={t("productInfo.totalStockLabel")}
-          className="flex items-center gap-[116px] relative flex-1 grow mt-[-1.00px] mb-[-1.00px] w-fit font-family:'Inter',Helvetica font-normal text-darkdark-6 text-base tracking-[0] leading-6 whitespace-nowrap border-none outline-none"
+          className={numberInputClassName}
         />
       </div>
       <ProductQuantity
@@ -288,8 +303,10 @@ const ProductInfo = ({
           placeholder={t("productInfo.maximumRetailPricePlaceholder")}
           value={maximumRetailPrice}
           onChange={(e) => handlePriceChange(e, setMaximumRetailPrice)}
+          onWheel={handleNumberInputWheel}
+          onKeyDown={handleNumberInputKeyDown}
           aria-label={t("productInfo.maximumRetailPriceLabel")}
-          className="flex items-center gap-[116px] relative flex-1 grow mt-[-1.00px] mb-[-1.00px] w-fit font-family:'Inter',Helvetica font-normal text-darkdark-6 text-base tracking-[0] leading-6 whitespace-nowrap border-none outline-none"
+          className={numberInputClassName}
         />
       </div>
       <div className="flex flex-col items-start relative self-stretch w-full flex-[0_0_auto]">
@@ -308,8 +325,10 @@ const ProductInfo = ({
           placeholder={t("productInfo.goodDealPricePlaceholder")}
           value={goodDealPrice}
           onChange={handleGoodDealPriceChange}
+          onWheel={handleNumberInputWheel}
+          onKeyDown={handleNumberInputKeyDown}
           aria-label={t("productInfo.goodDealPriceLabel")}
-          className="flex items-center gap-[116px] relative flex-1 grow mt-[-1.00px] mb-[-1.00px] w-fit font-family:'Inter',Helvetica font-normal text-darkdark-6 text-base tracking-[0] leading-6 whitespace-nowrap border-none outline-none"
+          className={numberInputClassName}
         />
       </div>
       <div className="flex flex-col w-[260px] items-start relative flex-[0_0_auto]">
